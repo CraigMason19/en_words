@@ -26,6 +26,75 @@ class TestAlpha(unittest.TestCase):
         self.assertEqual(result, expected) 
 
 
+class TestAlphanumeric(unittest.TestCase):
+    def test_doesnt_strip_numbers(self):
+        text = "Hello 123"
+        result = ci.Alphanumeric.transform(text)
+        expected = "Hello 123"
+
+        self.assertEqual(result, expected)
+
+    def test_strips_punctuation(self):
+        text = "Hello!!!!###;"
+        result = ci.Alphanumeric.transform(text)
+        expected = "Hello"
+
+        self.assertEqual(result, expected)
+
+    def test_spaces_are_not_stripped(self):
+        text = "Hello ;"
+        result = ci.Alphanumeric.transform(text)
+        expected = "Hello "
+
+        self.assertEqual(result, expected) 
+
+
+class TestLowercase(unittest.TestCase):
+    def test_doesnt_strip_numbers(self):
+        text = "Hello 123"
+        result = ci.Lowercase.transform(text)
+        expected = "hello 123"
+
+        self.assertEqual(result, expected)
+
+    def test_doesnt_strip_punctuation(self):
+        text = "HelLO!!!!###;"
+        result = ci.Lowercase.transform(text)
+        expected = "hello!!!!###;"
+
+        self.assertEqual(result, expected)
+
+    def test_spaces_are_not_stripped(self):
+        text = "Hello WORLD"
+        result = ci.Lowercase.transform(text)
+        expected = "hello world"
+
+        self.assertEqual(result, expected) 
+
+
+class TestUppercase(unittest.TestCase):
+    def test_doesnt_strip_numbers(self):
+        text = "Hello 123"
+        result = ci.Uppercase.transform(text)
+        expected = "HELLO 123"
+
+        self.assertEqual(result, expected)
+
+    def test_doesnt_strip_punctuation(self):
+        text = "HelLO!!!!###;"
+        result = ci.Uppercase.transform(text)
+        expected = "HELLO!!!!###;"
+
+        self.assertEqual(result, expected)
+
+    def test_spaces_are_not_stripped(self):
+        text = "Hello WORLD"
+        result = ci.Uppercase.transform(text)
+        expected = "HELLO WORLD"
+
+        self.assertEqual(result, expected) 
+
+
 class TestTransformationPipeline(unittest.TestCase):
     def test_correct_usage(self):
         ts = [ci.Uppercase(), ci.Alpha()] 
