@@ -71,6 +71,13 @@ class Alphanumeric(Transformation):
     
 
 class Lowercase(Transformation):
+    """
+    ASCII characters are converted to lowercase, other characters are left unchanged.
+
+    Examples:
+        >>> Lowercase.transform("Hello, World #19!")
+        "hello, world #19!"
+    """
     @staticmethod
     def transform(text: str) -> str:
         return text.lower()
@@ -95,6 +102,13 @@ class RemoveWhitespace(Transformation):
 
 
 class Uppercase(Transformation):
+    """
+    ASCII characters are converted to uppercase, other characters are left unchanged.
+
+    Examples:
+        >>> Uppercase.transform("Hello, World #19!")
+        "HELLO, WORLD #19!"
+    """
     @staticmethod
     def transform(text: str) -> str:
         return text.upper()
