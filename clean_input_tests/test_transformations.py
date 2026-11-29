@@ -39,6 +39,13 @@ class TestAlpha(unittest.TestCase):
 
         self.assertEqual(result, expected) 
 
+    def test_other_whitespace_is_stripped(self):
+        text = "Hello\tWorld\n!"
+        result = ci.Alpha.transform(text)
+        expected = "HelloWorld"
+
+        self.assertEqual(result, expected)
+
 
 class TestAlphanumeric(unittest.TestCase):
     def test_doesnt_strip_numbers(self):
@@ -94,6 +101,20 @@ class TestNormalizeWhitespace(unittest.TestCase):
 
         self.assertEqual(result, expected)
 
+    def test_mixed_whitespace_is_normalized(self):
+        text = "Hello\t \nWorld"
+        result = ci.NormalizeWhitespace.transform(text)
+        expected = "Hello World"
+
+        self.assertEqual(result, expected)
+
+    def test_leading_and_trailing_whitespace_is_removed(self):
+        text = "\t Hello World \n"
+        result = ci.NormalizeWhitespace.transform(text)
+        expected = "Hello World"
+
+        self.assertEqual(result, expected)
+
 
 class TestRemovePunctuation(unittest.TestCase):
     def test_punctuation_removed(self):
@@ -109,6 +130,13 @@ class TestRemoveWhitespace(unittest.TestCase):
         text = "Hello World,           #19  !!!!!"
         result = ci.RemoveWhitespace.transform(text)
         expected = "HelloWorld,#19!!!!!"
+
+        self.assertEqual(result, expected)
+
+    def test_mixed_whitespace_removed(self):
+        text = "Hello\tWorld\n 123"
+        result = ci.RemoveWhitespace.transform(text)
+        expected = "HelloWorld123"
 
         self.assertEqual(result, expected)
 
@@ -155,6 +183,15 @@ class TestTransformationPipeline(unittest.TestCase):
             ts = [ci.Uppercase(), ci.Alpha(), foo()] 
             p = ci.TransformationPipeline(ts)
 
+    def test_empty_pipeline_returns_a_copy_of_the_input(self):
+        p = ci.TransformationPipeline()
+
+        text = "Hello 123!"
+        result = p.transform(text)
+        expected = text
+
+        self.assertEqual(result, expected)
+
 
 class TestTransformationPipelineTransform(unittest.TestCase):
     def test_correct_usage(self):
@@ -190,6 +227,13 @@ class TestTransformationPipelineTransformAll(unittest.TestCase):
             ts = [ci.Uppercase(), ci.Alpha()] 
             p = ci.TransformationPipeline(ts)
             p.transform_all(("foo", "bar"))
+
+    def test_non_string_list_item_raises_type_error(self):
+        ts = [ci.Uppercase()]
+        p = ci.TransformationPipeline(ts)
+
+        with self.assertRaises(TypeError):
+            p.transform_all(["hello", 5])
 
 
 class TestTransformationPipelineStringRepresentation(unittest.TestCase):
