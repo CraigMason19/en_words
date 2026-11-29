@@ -120,18 +120,39 @@ class Lowercase(Transformation):
 
 
 class NormalizeWhitespace(Transformation):
+    """
+    Changes multiple spaces into single space.
+
+    Examples:
+        >>> NormalizeWhitespace.transform("Hello    World          #19!")
+        Hello World #19!
+    """
     @staticmethod
     def transform(text: str) -> str:
-        return " ".join(text.split())
+        return SPACE.join(text.split())
     
 
 class RemovePunctuation(Transformation):
+    """
+    Removes non-letter characters.
+
+    Examples:
+        >>> RemovePunctuation.transform("Hello, World #19!")
+        Hello World 19
+    """
     @staticmethod
     def transform(text: str) -> str:
         return text.translate(str.maketrans("", "", string.punctuation))
     
 
 class RemoveWhitespace(Transformation):
+    """
+    Removes All whitespace characters.
+
+    Examples:
+        >>> RemoveWhitespace.transform("Hello, World           #19!")
+        Hello,World#19!
+    """
     @staticmethod
     def transform(text: str) -> str:
         return "".join(text.split())

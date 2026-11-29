@@ -1,6 +1,20 @@
 import unittest
 
-import clean_input as ci 
+import clean_input as ci
+
+
+class TestTransformationStringRepresentation(unittest.TestCase):
+    def test_repr_of_derived_class(self):
+        t = ci.Alphanumeric()
+        result = repr(t)
+        expected = "Alphanumeric"
+
+        self.assertEqual(result, expected)
+        
+    def test_str_and_repr_are_the_same(self):
+        t = ci.Alphanumeric()
+
+        self.assertEqual(str(t), repr(t))
 
 
 class TestAlpha(unittest.TestCase):
@@ -70,6 +84,33 @@ class TestLowercase(unittest.TestCase):
         expected = "hello world"
 
         self.assertEqual(result, expected) 
+
+
+class TestNormalizeWhitespace(unittest.TestCase):
+    def test_multiple_spaces_reduced(self):
+        text = "Hello    World          #19!"
+        result = ci.NormalizeWhitespace.transform(text)
+        expected = "Hello World #19!"
+
+        self.assertEqual(result, expected)
+
+
+class TestRemovePunctuation(unittest.TestCase):
+    def test_punctuation_removed(self):
+        text = "Hello World, #19!"
+        result = ci.RemovePunctuation.transform(text)
+        expected = "Hello World 19"
+
+        self.assertEqual(result, expected)
+
+
+class TestRemoveWhitespace(unittest.TestCase):
+    def test_whitespace_removed(self):
+        text = "Hello World,           #19  !!!!!"
+        result = ci.RemoveWhitespace.transform(text)
+        expected = "HelloWorld,#19!!!!!"
+
+        self.assertEqual(result, expected)
 
 
 class TestUppercase(unittest.TestCase):
@@ -151,7 +192,7 @@ class TestTransformationPipelineTransformAll(unittest.TestCase):
             p.transform_all(("foo", "bar"))
 
 
-class TestTransformationStringRepresentation(unittest.TestCase):
+class TestTransformationPipelineStringRepresentation(unittest.TestCase):
     def test_repr(self):
         ts = [ci.Uppercase(), ci.Alpha()] 
         p = ci.TransformationPipeline(ts)
@@ -166,6 +207,7 @@ class TestTransformationStringRepresentation(unittest.TestCase):
         p = ci.TransformationPipeline(ts)
 
         self.assertEqual(repr(p), str(p))
+
 
 if __name__ == '__main__': # pragma: no cover
     unittest.main()
