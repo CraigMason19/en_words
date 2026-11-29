@@ -132,6 +132,28 @@ class TransformationPipeline:
         
 
     def transform(self, text: str) -> str:
+        """
+        Transform a string through the various transformations in the pipeline.
+
+        Examples:
+            >>> import clean_input as ci
+            >>> ts = [ci.Uppercase()]
+            >>> p = ci.TransformationPipeline(ts)
+            >>> p.transform("Hello, World!")
+            HELLO, WORLD!
+
+        Args:
+            text (str):
+                The string to transform
+
+        Raises:
+            TypeError:
+                If the `text` argument supplied is not a string.
+
+        Returns:
+            str:
+                The final output from all the combined transformations. 
+        """
         if not isinstance(text, str):
             raise TypeError("Pipeline input must be a string.")
 
@@ -143,15 +165,15 @@ class TransformationPipeline:
 
     def transform_all(self, texts: list[str]) -> list[str]:
         """
-
+        Transforms each string in a list through the various transformations in the pipeline.
 
         Examples:
             >>> import clean_input as ci
             >>> ts = [ci.Uppercase()]
             >>> p = ci.TransformationPipeline(ts)
-            >>> ws = ["hello", "world"]
+            >>> ws = ["Hello, ", "World!"]
             >>> p.transform_all(ws)
-            ['HELLO', 'WORLD']
+            ['HELLO, ', 'WORLD!']
 
         Args:
             texts (list[str]):
