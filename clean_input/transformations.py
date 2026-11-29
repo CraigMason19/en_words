@@ -64,6 +64,9 @@ class Transformation(ABC):
         """
         ...
 
+    def __repr__(self):
+        return f"{self.__class__.__name__}"
+
 
 class Alpha(Transformation):
     """
@@ -243,4 +246,7 @@ class TransformationPipeline:
         return [self.transform(text) for text in texts]
 
 
+    def __repr__(self):
+        return f"TransformationPipeline({self.transformations})"
+        
 #endregion
