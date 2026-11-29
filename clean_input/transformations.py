@@ -9,7 +9,7 @@ Example:
 	>>> import clean_input as ci
     
     >>> ci.Uppercase.transform("Hello, World #19!")
-    HELLO, WORLD #19!
+    'HELLO, WORLD #19!'
 
     >>> ts = [ci.Uppercase()]
     >>> p = ci.TransformationPipeline(ts)
@@ -20,7 +20,7 @@ Example:
 Globals:
     SPACE (str): 
         The space character.
-    Numbers (str):
+    NUMBERS (str):
         The numbers 0-9 as a string.
         
 Classes:
@@ -65,6 +65,13 @@ class Transformation(ABC):
         ...
 
     def __repr__(self):
+        """
+        Return the name of the transformation class.
+
+        Returns:
+            str:
+                The transformation class name.
+        """
         return f"{self.__class__.__name__}"
 
 
@@ -108,11 +115,11 @@ class Alphanumeric(Transformation):
 
 class Lowercase(Transformation):
     """
-    ASCII characters are converted to lowercase, other characters are left unchanged.
+    Converts all letter characters in the string to lowercase.
 
     Examples:
         >>> Lowercase.transform("Hello, World #19!")
-        "hello, world #19!"
+        'hello, world #19!'
     """
     @staticmethod
     def transform(text: str) -> str:
@@ -121,11 +128,11 @@ class Lowercase(Transformation):
 
 class NormalizeWhitespace(Transformation):
     """
-    Changes multiple spaces into single space.
+    Collapses runs of whitespace into a single space.
 
     Examples:
         >>> NormalizeWhitespace.transform("Hello    World          #19!")
-        Hello World #19!
+        'Hello World #19!'
     """
     @staticmethod
     def transform(text: str) -> str:
@@ -134,11 +141,11 @@ class NormalizeWhitespace(Transformation):
 
 class RemovePunctuation(Transformation):
     """
-    Removes non-letter characters.
+    Removes ASCII punctuation characters.
 
     Examples:
         >>> RemovePunctuation.transform("Hello, World #19!")
-        Hello World 19
+        'Hello World 19'
     """
     @staticmethod
     def transform(text: str) -> str:
@@ -147,11 +154,11 @@ class RemovePunctuation(Transformation):
 
 class RemoveWhitespace(Transformation):
     """
-    Removes All whitespace characters.
+    Removes all whitespace characters.
 
     Examples:
         >>> RemoveWhitespace.transform("Hello, World           #19!")
-        Hello,World#19!
+        'Hello,World#19!'
     """
     @staticmethod
     def transform(text: str) -> str:
@@ -160,11 +167,11 @@ class RemoveWhitespace(Transformation):
 
 class Uppercase(Transformation):
     """
-    ASCII characters are converted to uppercase, other characters are left unchanged.
+    Converts all letter characters in the string to uppercase.
 
     Examples:
         >>> Uppercase.transform("Hello, World #19!")
-        "HELLO, WORLD #19!"
+        'HELLO, WORLD #19!'
     """
     @staticmethod
     def transform(text: str) -> str:
@@ -180,7 +187,7 @@ class TransformationPipeline:
     A pipeline that applies various transformations to a string as it passes through. 
 
     Attributes:
-        transformations (list[Transformation] | None)
+        transformations (list[Transformation]):
             A list of transformations to apply to strings passing through the pipeline.
     """
 
@@ -214,7 +221,7 @@ class TransformationPipeline:
             >>> ts = [ci.Uppercase()]
             >>> p = ci.TransformationPipeline(ts)
             >>> p.transform("Hello, World!")
-            HELLO, WORLD!
+            'HELLO, WORLD!'
 
         Args:
             text (str):
@@ -260,6 +267,7 @@ class TransformationPipeline:
 
         Returns:
             list[str]:
+                A list containing the transformed result for each input string.
         """
         if not isinstance(texts, list):
             raise TypeError("Pipeline input must be a list of strings.")
@@ -268,6 +276,18 @@ class TransformationPipeline:
 
 
     def __repr__(self):
+        """
+        Return a readable representation of the pipeline.
+
+        Example:
+            >>> ts = [ci.Uppercase(), ci.RemoveWhitespace()]
+            >>> print(ci.TransformationPipeline(ts))
+            'TransformationPipeline([Uppercase, RemoveWhitespace])'
+
+        Returns:
+            str:
+                The pipeline class name and its ordered transformations.
+        """
         return f"TransformationPipeline({self.transformations})"
         
 #endregion
