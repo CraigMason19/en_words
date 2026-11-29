@@ -1,3 +1,36 @@
+"""
+transformations.py
+------------------
+
+Provides a customizable pipeline and various transformations for changing or 
+normalizing strings.
+
+Example:
+	>>> import clean_input as ci
+    
+    >>> ci.Uppercase.transform("Hello, World #19!")
+    HELLO, WORLD #19!
+
+    >>> ts = [ci.Uppercase()]
+    >>> p = ci.TransformationPipeline(ts)
+    >>> ws = ["Hello, ", "World!"]
+    >>> p.transform_all(ws)
+    ['HELLO, ', 'WORLD!']
+
+Globals:
+    SPACE (str): 
+        The space character.
+    Numbers (str):
+        The numbers 0-9 as a string.
+        
+Classes:
+    Transformation:
+        A abstract baseclass that is the contract for derived transformations.
+
+    TransformationPipeline: 
+        Represents a pipeline to apply multiple transformations to a string. 
+"""
+
 import string
 
 from abc import ABC, abstractmethod
@@ -119,16 +152,32 @@ class Uppercase(Transformation):
 #region Pipeline
 
 class TransformationPipeline:
-    def __init__(self, 
-        transformations: list[Transformation] | None=None,
-        ignore_spaces: bool=True) -> None:
+    """
+    A pipeline that applies various transformations to a string as it passes through. 
 
+    Attributes:
+        transformations (list[Transformation] | None)
+            A list of transformations to apply to strings passing through the pipeline.
+    """
+
+    def __init__(self, transformations: list[Transformation] | None=None) -> None:
+        """
+        Creates a pipeline with a series of transformations.
+
+        Args:
+            transformations: list[Transformation] | None:
+                A list of transformations to apply to strings passing through the pipeline.
+                Default is None, so the string will be the same as when it entered.
+
+        Raises:
+            TypeError:
+                If any of the pipeline stages are not of `Transformation` type.          
+        """
         self.transformations = list(transformations) if transformations is not None else []
-        self.ignore_spaces = ignore_spaces
 
         for t in self.transformations:
             if not isinstance(t, Transformation):
-                raise TypeError(f"Every pipeline stage must be a Transformation. '{repr(t)}'")
+                raise TypeError(f"Every pipeline stage must be a `Transformation`. '{repr(t)}'")
         
 
     def transform(self, text: str) -> str:
@@ -137,6 +186,7 @@ class TransformationPipeline:
 
         Examples:
             >>> import clean_input as ci
+            
             >>> ts = [ci.Uppercase()]
             >>> p = ci.TransformationPipeline(ts)
             >>> p.transform("Hello, World!")
@@ -169,6 +219,7 @@ class TransformationPipeline:
 
         Examples:
             >>> import clean_input as ci
+            
             >>> ts = [ci.Uppercase()]
             >>> p = ci.TransformationPipeline(ts)
             >>> ws = ["Hello, ", "World!"]
