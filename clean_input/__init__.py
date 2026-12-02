@@ -12,7 +12,7 @@ Modules:
 from . import transformations
 
 from .transformations import (
-    TransformationPipeline,
+    Transformation,
 
     Alpha,
     Alphanumeric,
@@ -21,4 +21,7 @@ from .transformations import (
     RemovePunctuation,
     RemoveWhitespace,
     Uppercase,
+    VowelStrip,
+
+    TransformationPipeline,
 )

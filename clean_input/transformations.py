@@ -21,6 +21,10 @@ Globals:
         The space character.
     NUMBERS (str):
         The numbers 0-9 as a string.
+    VOWELS (str):
+        The vowels A, E, I, O, U as a string.
+    VOWELS_WITH_Y (str):
+        The vowels A, E, I, O, U, Y as a string.
         
 Classes:
     Transformation:
@@ -37,6 +41,8 @@ from abc import ABC, abstractmethod
 
 SPACE = " "
 NUMBERS = "0123456789"
+VOWELS = "AEIOU"
+VOWELS_WITH_Y = "AEIOUY"
 
 
 # region Transformations
@@ -169,7 +175,38 @@ class Uppercase(Transformation):
     """
     def transform(self, text: str) -> str:
         return text.upper()
+
+
+class VowelStrip(Transformation):
+    """
+    Removes all vowels (either case) from a string.
     
+    Optionally can decide if 'y' is a vowel or not as 'y' is referred to as a 
+    semi-vowel. This is because it can be a vowel or a consonant sound 
+    depending on the word.
+
+    Examples:
+        >>> VowelStrip().transform("Yes, you can!")
+        'Ys, y cn!'
+        >>> VowelStrip(True).transform("Yes, you can!")
+        'Ys, y cn!'
+        >>> VowelStrip(allow_y=False).transform("Yes, you can!")
+        's,  cn!'
+    """
+    def __init__(self, allow_y: bool=True) -> None:
+        """
+        Initializes the VowelStrip transformation.
+        
+        Args:
+            allow_y (bool):
+                Whether or not 'y' counts as a vowel.
+        """
+        self.allow_y = allow_y
+
+    def transform(self, text: str) -> str:
+        vowels = VOWELS if self.allow_y else VOWELS_WITH_Y
+        return ''.join([ch for ch in text if ch.upper() not in vowels])
+
 #endregion
 
 

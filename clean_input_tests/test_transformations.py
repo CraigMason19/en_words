@@ -164,6 +164,43 @@ class TestUppercase(unittest.TestCase):
         self.assertEqual(result, expected) 
 
 
+class TestVowelStrip(unittest.TestCase):
+    def test_doesnt_strip_numbers(self):
+        text = "Hello 123"
+        result = ci.VowelStrip().transform(text)
+        expected = "Hll 123"
+
+        self.assertEqual(result, expected)
+
+    def test_doesnt_strip_punctuation(self):
+        text = "Hello!!!!###;"
+        result = ci.VowelStrip().transform(text)
+        expected = "Hll!!!!###;"
+
+        self.assertEqual(result, expected)
+
+    def test_spaces_are_not_stripped(self):
+        text = "Hello WORLD"
+        result = ci.VowelStrip().transform(text)
+        expected = "Hll WRLD"
+
+        self.assertEqual(result, expected)
+
+    def test_allow_y_is_true(self):
+        text = "Yes, you can!"
+        result = ci.VowelStrip(allow_y=True).transform(text)
+        expected = "Ys, y cn!"
+
+        self.assertEqual(result, expected)
+
+    def test_allow_y_is_false(self):
+        text = "Yes, you can!"
+        result = ci.VowelStrip(allow_y=False).transform(text)
+        expected = "s,  cn!"
+
+        self.assertEqual(result, expected)
+
+
 class TestTransformationPipeline(unittest.TestCase):
     def test_correct_usage(self):
         ts = [ci.Uppercase(), ci.Alpha()] 
