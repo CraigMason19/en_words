@@ -20,28 +20,28 @@ class TestTransformationStringRepresentation(unittest.TestCase):
 class TestAlpha(unittest.TestCase):
     def test_strips_numbers(self):
         text = "Hello123"
-        result = ci.Alpha.transform(text)
+        result = ci.Alpha().transform(text)
         expected = "Hello"
 
         self.assertEqual(result, expected)
 
     def test_strips_punctuation(self):
         text = "Hello!!!!###;"
-        result = ci.Alpha.transform(text)
+        result = ci.Alpha().transform(text)
         expected = "Hello"
 
         self.assertEqual(result, expected)
 
     def test_spaces_are_not_stripped(self):
         text = "Hello ;"
-        result = ci.Alpha.transform(text)
+        result = ci.Alpha().transform(text)
         expected = "Hello "
 
         self.assertEqual(result, expected) 
 
     def test_other_whitespace_is_stripped(self):
         text = "Hello\tWorld\n!"
-        result = ci.Alpha.transform(text)
+        result = ci.Alpha().transform(text)
         expected = "HelloWorld"
 
         self.assertEqual(result, expected)
@@ -50,21 +50,21 @@ class TestAlpha(unittest.TestCase):
 class TestAlphanumeric(unittest.TestCase):
     def test_doesnt_strip_numbers(self):
         text = "Hello 123"
-        result = ci.Alphanumeric.transform(text)
+        result = ci.Alphanumeric().transform(text)
         expected = "Hello 123"
 
         self.assertEqual(result, expected)
 
     def test_strips_punctuation(self):
         text = "Hello!!!!###;"
-        result = ci.Alphanumeric.transform(text)
+        result = ci.Alphanumeric().transform(text)
         expected = "Hello"
 
         self.assertEqual(result, expected)
 
     def test_spaces_are_not_stripped(self):
         text = "Hello ;"
-        result = ci.Alphanumeric.transform(text)
+        result = ci.Alphanumeric().transform(text)
         expected = "Hello "
 
         self.assertEqual(result, expected) 
@@ -73,21 +73,21 @@ class TestAlphanumeric(unittest.TestCase):
 class TestLowercase(unittest.TestCase):
     def test_doesnt_strip_numbers(self):
         text = "Hello 123"
-        result = ci.Lowercase.transform(text)
+        result = ci.Lowercase().transform(text)
         expected = "hello 123"
 
         self.assertEqual(result, expected)
 
     def test_doesnt_strip_punctuation(self):
         text = "HelLO!!!!###;"
-        result = ci.Lowercase.transform(text)
+        result = ci.Lowercase().transform(text)
         expected = "hello!!!!###;"
 
         self.assertEqual(result, expected)
 
     def test_spaces_are_not_stripped(self):
         text = "Hello WORLD"
-        result = ci.Lowercase.transform(text)
+        result = ci.Lowercase().transform(text)
         expected = "hello world"
 
         self.assertEqual(result, expected) 
@@ -96,21 +96,21 @@ class TestLowercase(unittest.TestCase):
 class TestNormalizeWhitespace(unittest.TestCase):
     def test_multiple_spaces_reduced(self):
         text = "Hello    World          #19!"
-        result = ci.NormalizeWhitespace.transform(text)
+        result = ci.NormalizeWhitespace().transform(text)
         expected = "Hello World #19!"
 
         self.assertEqual(result, expected)
 
     def test_mixed_whitespace_is_normalized(self):
         text = "Hello\t \nWorld"
-        result = ci.NormalizeWhitespace.transform(text)
+        result = ci.NormalizeWhitespace().transform(text)
         expected = "Hello World"
 
         self.assertEqual(result, expected)
 
     def test_leading_and_trailing_whitespace_is_removed(self):
         text = "\t Hello World \n"
-        result = ci.NormalizeWhitespace.transform(text)
+        result = ci.NormalizeWhitespace().transform(text)
         expected = "Hello World"
 
         self.assertEqual(result, expected)
@@ -119,7 +119,7 @@ class TestNormalizeWhitespace(unittest.TestCase):
 class TestRemovePunctuation(unittest.TestCase):
     def test_punctuation_removed(self):
         text = "Hello World, #19!"
-        result = ci.RemovePunctuation.transform(text)
+        result = ci.RemovePunctuation().transform(text)
         expected = "Hello World 19"
 
         self.assertEqual(result, expected)
@@ -128,14 +128,14 @@ class TestRemovePunctuation(unittest.TestCase):
 class TestRemoveWhitespace(unittest.TestCase):
     def test_whitespace_removed(self):
         text = "Hello World,           #19  !!!!!"
-        result = ci.RemoveWhitespace.transform(text)
+        result = ci.RemoveWhitespace().transform(text)
         expected = "HelloWorld,#19!!!!!"
 
         self.assertEqual(result, expected)
 
     def test_mixed_whitespace_removed(self):
         text = "Hello\tWorld\n 123"
-        result = ci.RemoveWhitespace.transform(text)
+        result = ci.RemoveWhitespace().transform(text)
         expected = "HelloWorld123"
 
         self.assertEqual(result, expected)
@@ -144,21 +144,21 @@ class TestRemoveWhitespace(unittest.TestCase):
 class TestUppercase(unittest.TestCase):
     def test_doesnt_strip_numbers(self):
         text = "Hello 123"
-        result = ci.Uppercase.transform(text)
+        result = ci.Uppercase().transform(text)
         expected = "HELLO 123"
 
         self.assertEqual(result, expected)
 
     def test_doesnt_strip_punctuation(self):
         text = "HelLO!!!!###;"
-        result = ci.Uppercase.transform(text)
+        result = ci.Uppercase().transform(text)
         expected = "HELLO!!!!###;"
 
         self.assertEqual(result, expected)
 
     def test_spaces_are_not_stripped(self):
         text = "Hello WORLD"
-        result = ci.Uppercase.transform(text)
+        result = ci.Uppercase().transform(text)
         expected = "HELLO WORLD"
 
         self.assertEqual(result, expected) 

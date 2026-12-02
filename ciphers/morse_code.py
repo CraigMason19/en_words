@@ -120,7 +120,7 @@ class MorseCode(Cipher):
             str:
                 A space-separated Morse code string.
         """
-        tokens = ci.Alphanumeric.transform(text).split()
+        tokens = ci.Alphanumeric().transform(text).split()
         clean_str = ' '.join(tokens).lower()
 
         return ' '.join([MORSE_LOOKUP[ch] for ch in clean_str])

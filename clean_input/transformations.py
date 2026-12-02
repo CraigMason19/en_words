@@ -7,7 +7,6 @@ normalizing strings.
 
 Example:
 	>>> import clean_input as ci
-    
     >>> ci.Uppercase.transform("Hello, World #19!")
     'HELLO, WORLD #19!'
 
@@ -87,8 +86,7 @@ class Alpha(Transformation):
         >>> Alpha.transform("ABC 123 xyz")
         'ABC  xyz'
     """
-    @staticmethod
-    def transform(text: str) -> str:
+    def transform(self, text: str) -> str:
         charset = string.ascii_lowercase + SPACE
 
         return ''.join([ch for ch in text if ch.lower() in charset])
@@ -106,8 +104,7 @@ class Alphanumeric(Transformation):
         >>> Alphanumeric.transform("ABC 123 xyz")
         'ABC 123 xyz'
     """
-    @staticmethod
-    def transform(text: str) -> str:
+    def transform(self, text: str) -> str:
         charset = string.ascii_lowercase + NUMBERS + SPACE
 
         return ''.join([ch for ch in text if ch.lower() in charset])
@@ -121,8 +118,8 @@ class Lowercase(Transformation):
         >>> Lowercase.transform("Hello, World #19!")
         'hello, world #19!'
     """
-    @staticmethod
-    def transform(text: str) -> str:
+
+    def transform(self, text: str) -> str:
         return text.lower()
 
 
@@ -134,8 +131,7 @@ class NormalizeWhitespace(Transformation):
         >>> NormalizeWhitespace.transform("Hello    World          #19!")
         'Hello World #19!'
     """
-    @staticmethod
-    def transform(text: str) -> str:
+    def transform(self, text: str) -> str:
         return SPACE.join(text.split())
     
 
@@ -147,8 +143,7 @@ class RemovePunctuation(Transformation):
         >>> RemovePunctuation.transform("Hello, World #19!")
         'Hello World 19'
     """
-    @staticmethod
-    def transform(text: str) -> str:
+    def transform(self, text: str) -> str:
         return text.translate(str.maketrans("", "", string.punctuation))
     
 
@@ -160,8 +155,7 @@ class RemoveWhitespace(Transformation):
         >>> RemoveWhitespace.transform("Hello, World           #19!")
         'Hello,World#19!'
     """
-    @staticmethod
-    def transform(text: str) -> str:
+    def transform(self, text: str) -> str:
         return "".join(text.split())
 
 
@@ -173,8 +167,7 @@ class Uppercase(Transformation):
         >>> Uppercase.transform("Hello, World #19!")
         'HELLO, WORLD #19!'
     """
-    @staticmethod
-    def transform(text: str) -> str:
+    def transform(self, text: str) -> str:
         return text.upper()
     
 #endregion
@@ -250,7 +243,7 @@ class TransformationPipeline:
 
         Examples:
             >>> import clean_input as ci
-            
+
             >>> ts = [ci.Uppercase()]
             >>> p = ci.TransformationPipeline(ts)
             >>> ws = ["Hello, ", "World!"]
