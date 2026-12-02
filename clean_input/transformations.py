@@ -69,15 +69,25 @@ class Transformation(ABC):
         """
         ...
 
-    def __repr__(self):
+    def __str__(self):
         """
-        Return the name of the transformation class.
+        Return the name of the transformation class without parameters.
 
         Returns:
             str:
                 The transformation class name.
         """
         return f"{self.__class__.__name__}"
+    
+    def __repr__(self):
+        """
+        Return the name of the transformation class with parameters.
+
+        Returns:
+            str:
+                The transformation class name and parameters.
+        """
+        return f"{self.__class__.__name__}({', '.join(f'{k}={v}' for k, v in self.__dict__.items())})"
 
 
 class Alpha(Transformation):

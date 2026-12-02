@@ -6,15 +6,24 @@ import clean_input as ci
 class TestTransformationStringRepresentation(unittest.TestCase):
     def test_repr_of_derived_class(self):
         t = ci.Alphanumeric()
-        result = repr(t)
+        result = str(t)
         expected = "Alphanumeric"
 
         self.assertEqual(result, expected)
-        
-    def test_str_and_repr_are_the_same(self):
-        t = ci.Alphanumeric()
 
-        self.assertEqual(str(t), repr(t))
+    def test_repr_of_derived_class(self):
+        t = ci.Alphanumeric()
+        result = repr(t)
+        expected = "Alphanumeric()"
+
+        self.assertEqual(result, expected)
+
+    def test_repr_of_derived_class_includes_parameters(self):
+        t = ci.VowelStrip()
+        result = repr(t)
+        expected = "VowelStrip(allow_y=True)"
+
+        self.assertEqual(result, expected)
 
 
 class TestAlpha(unittest.TestCase):
@@ -279,7 +288,7 @@ class TestTransformationPipelineStringRepresentation(unittest.TestCase):
         p = ci.TransformationPipeline(ts)
 
         result = repr(p)
-        expected = "TransformationPipeline([Uppercase, Alpha])"
+        expected = "TransformationPipeline([Uppercase(), Alpha()])"
 
         self.assertEqual(result, expected)
 
