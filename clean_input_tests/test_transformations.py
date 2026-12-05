@@ -4,7 +4,7 @@ import clean_input as ci
 
 
 class TestTransformationStringRepresentation(unittest.TestCase):
-    def test_repr_of_derived_class(self):
+    def test_str_of_derived_class(self):
         t = ci.Alphanumeric()
         result = str(t)
         expected = "Alphanumeric"
