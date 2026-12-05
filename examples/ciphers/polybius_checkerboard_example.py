@@ -27,7 +27,7 @@ def polybius_example():
     decoded = PolybiusCheckerboard.decode(encoded)
     
     # Output
-    print("Polybius Checkerboard Example:\n")
+    print("Polybius Checkerboard Example:")
     
     PolybiusCheckerboard.pretty_print()
 

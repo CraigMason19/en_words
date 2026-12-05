@@ -1,3 +1,16 @@
+"""
+Pipeline Example:
+
+Text:
+        'Hello,  WORLD!  123 :)'
+
+Transformed:'
+        'hello world 123'
+
+Transformed All:
+        '['hello', 'world', '123', '']'
+"""
+
 import clean_input as ci
 
 
@@ -20,10 +33,13 @@ if __name__ == "__main__":
     pipeline = ci.TransformationPipeline(transformations)
 
     text = "Hello,  WORLD!  123 :)"
-    print(f"\tText: '{text}'")
+    print(f"\nText:")
+    print(f"\t'{text}'")
 
     transformed = pipeline.transform(text)
-    print(f"\tTransformed: '{transformed}'")
+    print(f"\nTransformed:'")
+    print(f"\t'{transformed}'")
 
     transformed = pipeline.transform_all(text.split())
-    print(f"\tTransformed All: {transformed}")
+    print(f"\nTransformed All:")
+    print(f"\t'{transformed}'")

@@ -17,7 +17,7 @@ def caesar_example():
     decoded = Caesar.decode(encoded)
     
     # Output
-    print("Caesar Example:\n")
+    print("Caesar Example:")
 
     print("\nOriginal message:")
     print(f"\t{original}")

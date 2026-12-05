@@ -16,7 +16,7 @@ def T9_example():
     encoded = T9Cipher.encode(original)
     
     # Output
-    print("T9 Example:\n")
+    print("T9 Example:")
     
     print("\nOriginal message:")
     print(f"\t{original}")

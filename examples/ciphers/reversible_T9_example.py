@@ -20,7 +20,7 @@ def reversible_T9_example():
     decoded = ReversibleT9Cipher.decode(encoded)
     
     # Output
-    print("Reversible T9 Example:\n")
+    print("Reversible T9 Example:")
     
     print("\nOriginal message:")
     print(f"\t{original}")
