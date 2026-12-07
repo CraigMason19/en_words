@@ -19,6 +19,15 @@ Timing Conventions (for reference):
     - 1 dot worth of silence between each dash and dot within a character
     - 1 dash worth of silence between each character
     - 1 dash should be the duration of 3 dots
+
+Globals:
+    MORSE_TREE (str):
+        A multiline str depicted a diagram showing the relationship between 
+        letters and their Morse representation.
+
+Classes:
+    MorseCode:
+        A cipher providing methods to encode / decode Morse code.
 """
 
 import re
@@ -28,51 +37,79 @@ import clean_input as ci
 from .cipher import Cipher
 from .utils import ENCODING_DELIMITER, UNKNOWN_TOKEN
 
-MORSE_LOOKUP: dict[str, str] = {
-    ' ': ENCODING_DELIMITER,
 
-    'a': ".-",
-    'b': "-...",
-    'c': "-.-.",
-    'd': "-..",
-    'e': ".",
-    'f': "..-.",
-    'g': "--.",
-    'h': "....",
-    'i': "..",
-    'j': ".---",
-    'k': "-.-",
-    'l': ".-..",
-    'm': "--",
-    'n': "-.",
-    'o': "---",
-    'p': ".--.",
-    'q': "--.-",
-    'r': ".-.",
-    's': "...",
-    't': "-",
-    'u': "..-",
-    'v': "...-",
-    'w': ".--",
-    'x': "-..-",
-    'y': "-.--",
-    'z': "--..",
+MORSE_TREE = f"""
+Morse Tree:
 
-    '0': "-----",
-    '1': ".----",
-    '2': "..---",
-    '3': "...--",
-    '4': "....-",
-    '5': ".....",
-    '6': "-....",
-    '7': "--...",
-    '8': "---..",
-    '9': "----.",
-}
+dot(.), dash(=) 
 
-REVERSE_MORSE_LOOKUP = {v: k for k, v in MORSE_LOOKUP.items()}
+H    S    I           E               T         M        O
+. __ . __ . _________ . ___ Start ___ = _______ = ______ =
+     |    |           |                    |        |
+     |    |           |                    |        |    Q
+     = V  = U         = A                  |      G . __ =
+          |           |                    |        |
+          |           |                    |        |
+          . F         |                    |      Z .
+                      |                    |
+            L    R    |                    |    K        Y
+            . __ . __ |                  N . __ = ______ =
+                      |                    |        |
+                      |                    |        |
+                      = W                  |      C .
+                      |                    |
+                      |                    |    X
+                    P .                  D . __ =
+                      |                    |
+                      |                    |
+                      = J                B .
+"""
 
 class MorseCode(Cipher):
+    LOOKUP: dict[str, str] = {
+        ' ': ENCODING_DELIMITER,
+
+        'a': ".-",
+        'b': "-...",
+        'c': "-.-.",
+        'd': "-..",
+        'e': ".",
+        'f': "..-.",
+        'g': "--.",
+        'h': "....",
+        'i': "..",
+        'j': ".---",
+        'k': "-.-",
+        'l': ".-..",
+        'm': "--",
+        'n': "-.",
+        'o': "---",
+        'p': ".--.",
+        'q': "--.-",
+        'r': ".-.",
+        's': "...",
+        't': "-",
+        'u': "..-",
+        'v': "...-",
+        'w': ".--",
+        'x': "-..-",
+        'y': "-.--",
+        'z': "--..",
+
+        '0': "-----",
+        '1': ".----",
+        '2': "..---",
+        '3': "...--",
+        '4': "....-",
+        '5': ".....",
+        '6': "-....",
+        '7': "--...",
+        '8': "---..",
+        '9': "----.",
+    }
+
+    REVERSE_LOOKUP = {v: k for k, v in LOOKUP.items()}
+
     @staticmethod
     def is_valid_charset(text: str) -> bool:
         """
@@ -123,7 +160,7 @@ class MorseCode(Cipher):
         tokens = ci.Alphanumeric().transform(text).split()
         clean_str = ' '.join(tokens).lower()
 
-        return ' '.join([MORSE_LOOKUP[ch] for ch in clean_str])
+        return ' '.join([MorseCode.LOOKUP[ch] for ch in clean_str])
     
     encode_as_str = encode # Alias 
 
@@ -184,6 +221,14 @@ class MorseCode(Cipher):
         decoded = []
 
         for token in text.split():
-            decoded.append(REVERSE_MORSE_LOOKUP.get(token, UNKNOWN_TOKEN))
+            decoded.append(MorseCode.REVERSE_LOOKUP.get(token, UNKNOWN_TOKEN))
 
         return "".join(decoded)
+
+    @staticmethod
+    def print_tree() -> None: # pragma: no cover
+        """
+        Prints a console view of a tree that shows the relationship between 
+        letters and their morse code representations.
+        """
+        print(MORSE_TREE)
