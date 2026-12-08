@@ -38,31 +38,34 @@ from .cipher import Cipher
 from .utils import ENCODING_DELIMITER, UNKNOWN_TOKEN
 
 
+# • = b'\xE2\x80\xA2'.decode('utf-8')
+# ▬ = b"\xE2\x96\xAC".decode('utf-8')
+
 MORSE_TREE = f"""
 Morse Tree:
 
-dot(.), dash(=) 
+dot(•), dash(▬) 
 
 H    S    I           E               T         M        O
-. __ . __ . _________ . ___ Start ___ = _______ = ______ =
+• __ • __ • _________ • ___ Start ___ ▬ _______ ▬ ______ ▬
      |    |           |                    |        |
      |    |           |                    |        |    Q
-     = V  = U         = A                  |      G . __ =
+     ▬ V  ▬ U         ▬ A                  |      G • __ ▬
           |           |                    |        |
           |           |                    |        |
-          . F         |                    |      Z .
+          • F         |                    |      Z •
                       |                    |
             L    R    |                    |    K        Y
-            . __ . __ |                  N . __ = ______ =
+            • __ • __ |                  N • __ ▬ ______ ▬
                       |                    |        |
                       |                    |        |
-                      = W                  |      C .
+                      ▬ W                  |      C •
                       |                    |
                       |                    |    X
-                    P .                  D . __ =
+                    P •                  D • __ ▬
                       |                    |
                       |                    |
-                      = J                B .
+                      ▬ J                B •
 """
 
 class MorseCode(Cipher):
