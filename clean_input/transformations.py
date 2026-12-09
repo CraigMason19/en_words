@@ -189,7 +189,25 @@ class Title(Transformation):
         return text.title()
 
 Capitalize = Title # Alias
+
+
+class TitleFirst(Transformation):
+    """
+    Capitalize the first letter of a string. 
     
+    `CapitalizeFirst` is also an alias of this function.
+
+    Examples:
+        >>> TitleFirst.transform("hello world")
+        'Hello world'
+    """
+    def transform(self, text: str) -> str:
+        first = text[0].upper()
+
+        return first + text[1:]
+
+CapitalizeFirst = TitleFirst # Alias
+
 
 class Uppercase(Transformation):
     """

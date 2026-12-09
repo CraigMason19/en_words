@@ -17,11 +17,13 @@ from .transformations import (
     Alpha,
     Alphanumeric,
     Capitalize,
+    CapitalizeFirst,
     Lowercase,
     NormalizeWhitespace,
     RemovePunctuation,
     RemoveWhitespace,
     Title,
+    TitleFirst,
     Uppercase,
     VowelStrip,
 

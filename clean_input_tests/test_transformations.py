@@ -165,11 +165,33 @@ class TestTitle(unittest.TestCase):
 
         self.assertEqual(result, expected)
 
-
     def test_capitalize_alias(self):
         text = "hello world"
         result = ci.Capitalize().transform(text)
         expected = "Hello World"
+
+        self.assertEqual(result, expected)
+
+
+class TestTitleFirst(unittest.TestCase):
+    def test_transforms_first_letter_only(self):
+        text = "hello world"
+        result = ci.TitleFirst().transform(text)
+        expected = "Hello world"
+
+        self.assertEqual(result, expected)
+
+    def test_already_titled_is_the_same(self):
+        text = "Hello world"
+        result = ci.TitleFirst().transform(text)
+        expected = "Hello world"
+
+        self.assertEqual(result, expected)
+
+    def test_capitalize_first_alias(self):
+        text = "hello world"
+        result = ci.CapitalizeFirst().transform(text)
+        expected = "Hello world"
 
         self.assertEqual(result, expected)
 
