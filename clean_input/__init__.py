@@ -16,10 +16,12 @@ from .transformations import (
 
     Alpha,
     Alphanumeric,
+    Capitalize,
     Lowercase,
     NormalizeWhitespace,
     RemovePunctuation,
     RemoveWhitespace,
+    Title,
     Uppercase,
     VowelStrip,
 

@@ -150,6 +150,30 @@ class TestRemoveWhitespace(unittest.TestCase):
         self.assertEqual(result, expected)
 
 
+class TestTitle(unittest.TestCase):
+    def test_transforms_first_letters(self):
+        text = "hello world"
+        result = ci.Title().transform(text)
+        expected = "Hello World"
+
+        self.assertEqual(result, expected)
+
+    def test_already_titled_is_the_same(self):
+        text = "Hello World"
+        result = ci.Title().transform(text)
+        expected = "Hello World"
+
+        self.assertEqual(result, expected)
+
+
+    def test_capitalize_alias(self):
+        text = "hello world"
+        result = ci.Capitalize().transform(text)
+        expected = "Hello World"
+
+        self.assertEqual(result, expected)
+
+
 class TestUppercase(unittest.TestCase):
     def test_doesnt_strip_numbers(self):
         text = "Hello 123"

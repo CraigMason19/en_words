@@ -175,6 +175,22 @@ class RemoveWhitespace(Transformation):
         return "".join(text.split())
 
 
+class Title(Transformation):
+    """
+    Capitalize the first letter of each word. 
+    
+    `Capitalize` is also an alias of this function.
+
+    Examples:
+        >>> Title.transform("hello")
+        'Hello'
+    """
+    def transform(self, text: str) -> str:
+        return text.title()
+
+Capitalize = Title # Alias
+    
+
 class Uppercase(Transformation):
     """
     Converts all letter characters in the string to uppercase.
