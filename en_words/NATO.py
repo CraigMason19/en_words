@@ -99,11 +99,7 @@ class Nato:
         """
         Converts a word into it's NATO representation.
 
-        Words can't contain spaces, punctuation, or numbers. Only letters. If the do they are removed.
-
-        
-
-
+        NOTE: Only letters and numbers are in the NATO lookup dictionaries. Other characters are ignored.
 
         Examples:
             >>> Nato.from_word("Hello")
@@ -112,25 +108,25 @@ class Nato:
             >>> Nato.from_word("Hello", phonetic=True)
             'Hoh-tel Eck-oh Lee-mah Lee-mah Oss-cah'
 
-            >>> Nato.from_word("Hello, world!!")
-            'Hotel Echo Lima Lima Oscar Whiskey Oscar Romeo Lima Delta'
+            >>> Nato.from_word("Hello, world 19!!")
+            'Hotel Echo Lima Lima Oscar One Nine'
 
         Args:
             word (str):
-                The word to translate into NATO
+                The word to translate into NATO words.
             phonetic (bool):
-                Whether to use the phonetic NATO alphabet or not
+                Whether to use the phonetic NATO alphabet or not.
 
         Returns:
             str:
-                The space separated string containing the match NATO alphabet.
+                A space separated string containing the matching NATO words.
         """
         lookup = Nato.PHONETIC_LOOKUP if phonetic else Nato.LOOKUP
 
         p = ci.TransformationPipeline([
-            ci.Uppercase(),
-            ci.Alpha(),
+            ci.RemovePunctuation(),
             ci.RemoveWhitespace(),
+            ci.Uppercase(),
         ])
         clean_input = p.transform(word)
 
@@ -138,3 +134,65 @@ class Nato:
 
 
     from_acronym = from_word  # alias
+
+
+    @staticmethod
+    def to_sentence(nato_words: list[str]) -> str:
+        """
+        Returns a string representing a English sentence with letters and their corresponding NATO words.
+
+        Words in `nato_words` should be in their capitalized form. e.g. "Hotel" rather than "hotel".
+
+        NOTE: Only letters and numbers are in the NATO lookup dictionaries. Other characters are ignored.
+
+        Example:
+            >>> to_nato_sentence(['Hotel', 'Echo', 'Lima', 'Lima', 'Oscar'])
+            'H as in Hotel, E as in Echo, L as in Lima, L as in Lima, O as in Oscar, H as in Hotel'
+        
+        Args:
+            nato_words (list[str]):
+                A list of NATO words, in their capitalized form.
+
+        Raises:
+            ValueError:
+                If any of the words in `nato_words` are not found in the NATO lookup dictionaries.
+
+        Returns:
+            str:
+                A string representing a English sentence with letters and their corresponding NATO words. 
+        """
+        sentence = []
+
+        for word in nato_words:
+            if word in Nato.LOOKUP.values() or word in Nato.PHONETIC_LOOKUP.values():
+                sentence.append(f"{word[0]} as in {word}")
+
+            else:
+                raise ValueError(f"Value not found in NATO lookup dicts: '{word}'") 
+
+        return ', '.join(sentence)
+
+
+    @staticmethod
+    def to_list(text: str, phonetic: bool=False) -> list[str]:
+        """
+        Extracts all valid NATO words from a string and returns them as a list.
+
+        NOTE: Only letters and numbers are in the NATO lookup dictionaries. Other characters are ignored.
+
+        Examples:
+            >>> Nato.to_list("Hello 19")
+            ['Hotel', 'Echo', 'Lima', 'Lima', 'Oscar', 'One', 'Nine']
+
+        Args:
+            word (str):
+                The word to translate into NATO words.
+            phonetic (bool):
+                Whether to use the phonetic NATO alphabet or not.
+
+        Returns:
+            list[str]:
+        """
+        nato_words = Nato.from_word(text, phonetic)
+
+        return nato_words.split()
