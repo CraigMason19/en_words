@@ -99,7 +99,8 @@ class Nato:
         """
         Converts a word into it's NATO representation.
 
-        NOTE: Only letters and numbers are in the NATO lookup dictionaries. Other characters are ignored.
+        NOTE: Only letters and numbers are in the NATO lookup dictionaries. Other
+        characters are ignored.
 
         Examples:
             >>> Nato.from_word("Hello")
@@ -139,11 +140,15 @@ class Nato:
     @staticmethod
     def to_sentence(nato_words: list[str]) -> str:
         """
-        Returns a string representing a English sentence with letters and their corresponding NATO words.
+        Returns a string representing a English sentence with letters and their
+        corresponding NATO words. Words are comma separated with a full stop at
+        the end.
 
-        Words in `nato_words` should be in their capitalized form. e.g. "Hotel" rather than "hotel".
+        Words in `nato_words` should be in their capitalized form. e.g. "Hotel" 
+        rather than "hotel".
 
-        NOTE: Only letters and numbers are in the NATO lookup dictionaries. Other characters are ignored.
+        NOTE: Only letters and numbers are in the NATO lookup dictionaries. Other 
+        characters are ignored.
 
         Example:
             >>> to_nato_sentence(['Hotel', 'Echo', 'Lima', 'Lima', 'Oscar'])
@@ -155,11 +160,13 @@ class Nato:
 
         Raises:
             ValueError:
-                If any of the words in `nato_words` are not found in the NATO lookup dictionaries.
+                If any of the words in `nato_words` are not found in the NATO 
+                lookup dictionaries.
 
         Returns:
             str:
-                A string representing a English sentence with letters and their corresponding NATO words. 
+                A string representing a English sentence with letters and their 
+                corresponding NATO words. 
         """
         sentence = []
 
@@ -170,7 +177,7 @@ class Nato:
             else:
                 raise ValueError(f"Value not found in NATO lookup dicts: '{word}'") 
 
-        return ', '.join(sentence)
+        return ', '.join(sentence) + "."
 
 
     @staticmethod
@@ -178,7 +185,8 @@ class Nato:
         """
         Extracts all valid NATO words from a string and returns them as a list.
 
-        NOTE: Only letters and numbers are in the NATO lookup dictionaries. Other characters are ignored.
+        NOTE: Only letters and numbers are in the NATO lookup dictionaries. Other
+        characters are ignored.
 
         Examples:
             >>> Nato.to_list("Hello 19")
